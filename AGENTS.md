@@ -141,11 +141,9 @@ Migracje opublikowanych danych, zmiany opublikowanego protokołu lub formatu, za
 
 ## Ten projekt
 
-### Stan: zamrożony poza ścieżką dokumentów
+### Stan: zamrożony
 
-Od 2026-12-18 odmrożona jest tylko ścieżka „dokumenty → faktury dostawców” (faktury i paragony z PDF lub zdjęcia → szkic faktury dostawcy do zatwierdzenia przez człowieka; bez płatności, bez automatycznego zatwierdzania). Decyzja i zakres: ADR-0002 i karta H1 w `melody-meads-ops`. Pracuje się nad nią w procesie VSDD, od specyfikacji w `docs/specs/` z `execution_tier: deep`. Dane do modelu AI: tylko dokumenty firm; dostawca modelu wymienny i domyślnie wyłączony.
-
-Poza tą ścieżką (parowanie linii bankowych, kolejka, propozycje kont z banku) do decyzji właściciela o wznowieniu (F2) w repozytorium nie ma prac nad funkcjami. Dozwolone są tylko poprawki bezpieczeństwa i dokumentacja, w trybie nadzorowanym. Wznowienie zaczyna się od specyfikacji: najpierw same propozycje, poprawki dzierżawy kolejki (aktualny token przy zakończeniu i zwolnieniu, dokładnie jeden zmieniony wiersz), zapis decyzji.
+Do decyzji właściciela o wznowieniu (F2) w repozytorium nie ma prac nad funkcjami. Dozwolone są tylko poprawki bezpieczeństwa i dokumentacja, w trybie nadzorowanym. Wznowienie zaczyna się od specyfikacji: najpierw same propozycje, poprawki dzierżawy kolejki (aktualny token przy zakończeniu i zwolnieniu, dokładnie jeden zmieniony wiersz), zapis decyzji.
 
 ### Dokumenty
 
@@ -155,7 +153,7 @@ Poza tą ścieżką (parowanie linii bankowych, kolejka, propozycje kont z banku
 
 ### Tryby bez nadzoru
 
-- Poza ścieżką dokumentów nie dotyczą tego repozytorium, dopóki jest zamrożone. Ścieżka dokumentów: tylko nadzorowana, dopóki specyfikacja nie zostanie zatwierdzona.
+- Nie dotyczą tego repozytorium, dopóki jest zamrożone.
 - Nigdy bez właściciela, dodatkowo: wznowienie prac; każda ścieżka tworząca lub cofająca płatności w Dolibarrze.
 
 ### Decyzje właściciela
@@ -166,3 +164,4 @@ Poza tą ścieżką (parowanie linii bankowych, kolejka, propozycje kont z banku
 | 2026-12-16 | Wspólny proces v1.0 dla wszystkich repozytoriów projektu, tryb max, zasady po polsku. |
 | 2026-12-16 | Push na `main` po każdym zamkniętym przyroście. Bez wydań, bez podbicia wersji, bez force push. |
 | 2026-12-18 | Częściowe odmrożenie: tylko ścieżka „dokumenty → faktury dostawców” (faktury i paragony, wszystkie pozycje, MWST na pozycji bez wartości domyślnej, kurs z daty faktury, bez płatności i bez automatycznego zatwierdzania). Kod od nowa; UpInvoice (GPLv3) tylko jako materiał porównawczy, z zachowaniem informacji o autorach użytego kodu. Do modelu AI tylko dokumenty firm; dostawca wymienny, domyślnie wyłączony. ADR-0002 w `melody-meads-ops`. |
+| 2026-12-18 | Częściowe odmrożenie wstrzymane i cofnięte: odczyt dokumentów dostawców powstaje jako osobne narzędzie H1 poza LedgerPilot (ADR-0003 w `melody-meads-ops`, zastępuje ADR-0002 z chwilą akceptacji). LedgerPilot zamrożony w całości do F2. |
