@@ -141,9 +141,9 @@ Migracje opublikowanych danych, zmiany opublikowanego protokołu lub formatu, za
 
 ## Ten projekt
 
-### Stan: zamrożony
+### Stan: zamrożone archiwum
 
-Do decyzji właściciela o wznowieniu (F2) w repozytorium nie ma prac nad funkcjami. Dozwolone są tylko poprawki bezpieczeństwa i dokumentacja, w trybie nadzorowanym. Wznowienie zaczyna się od specyfikacji: najpierw same propozycje, poprawki dzierżawy kolejki (aktualny token przy zakończeniu i zwolnieniu, dokładnie jeden zmieniony wiersz), zapis decyzji.
+Repozytorium nie jest rozwijane ani uruchamiane. Według ADR-0003 w `melody-meads-ops` (do akceptacji) wybrane, sprawdzone elementy (`OwnTransferFilter`, `ProcessorClearingMap`, `IbanAccountLookup`, `AccountMatcher`) przechodzą do modułu propozycji razem z testami i informacją o pochodzeniu; kolejka i obsługa płatności nie. Decyzja F2 jest zastąpiona pomiarem jakości H5 i nie warunkuje podpowiedzi kont. Do tego czasu w repozytorium nie ma prac nad funkcjami. Dozwolone są tylko poprawki bezpieczeństwa i dokumentacja, w trybie nadzorowanym. Wznowienie repozytorium wymagałoby nowej decyzji właściciela. (Wcześniejsza ścieżka wznowienia — same propozycje, poprawki dzierżawy kolejki — jest w historii git.)
 
 ### Dokumenty
 
@@ -165,3 +165,4 @@ Do decyzji właściciela o wznowieniu (F2) w repozytorium nie ma prac nad funkcj
 | 2026-12-16 | Push na `main` po każdym zamkniętym przyroście. Bez wydań, bez podbicia wersji, bez force push. |
 | 2026-12-18 | Częściowe odmrożenie: tylko ścieżka „dokumenty → faktury dostawców” (faktury i paragony, wszystkie pozycje, MWST na pozycji bez wartości domyślnej, kurs z daty faktury, bez płatności i bez automatycznego zatwierdzania). Kod od nowa; UpInvoice (GPLv3) tylko jako materiał porównawczy, z zachowaniem informacji o autorach użytego kodu. Do modelu AI tylko dokumenty firm; dostawca wymienny, domyślnie wyłączony. ADR-0002 w `melody-meads-ops`. |
 | 2026-12-18 | Częściowe odmrożenie wstrzymane i cofnięte: odczyt dokumentów dostawców powstaje jako osobne narzędzie H1 poza LedgerPilot (ADR-0003 w `melody-meads-ops`, zastępuje ADR-0002 z chwilą akceptacji). LedgerPilot zamrożony w całości do F2. |
+| 2026-12-18 | (do akceptacji, ADR-0003 wersja ostateczna po R4) Repozytorium jako zamrożone archiwum; wybrane elementy przechodzą do modułu propozycji z testami i pochodzeniem; F2 zastąpione przez H5. |
